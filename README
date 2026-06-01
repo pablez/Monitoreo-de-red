@@ -1,0 +1,60 @@
+# 🌐 Sistema de Monitoreo y Diagnóstico AIOps para Redes
+
+Un prototipo de diagnóstico inteligente que utiliza IA para monitorear infraestructuras de red en tiempo real mediante SNMP, InfluxDB y Grafana.
+
+## 🎯 Descripción
+
+Este proyecto implementa un pipeline completo de:
+
+- **Simulador SNMP**: Genera datos de tráfico de red realista
+- **Motor AIOps**: Algoritmo de IA para detección de anomalías
+- **InfluxDB**: Base de datos de series temporales para almacenar métricas
+- **Grafana**: Visualización de datos en tiempo real
+
+## 📋 Requisitos Previos
+
+- Python 3.8+
+- Docker y Docker Compose
+- pip (gestor de paquetes de Python)
+
+## 🚀 Instalación y Setup
+
+### 1. Clonar el repositorio
+
+```bash
+git clone <tu-repo>
+cd monitoreo-de-red
+
+python3 -m venv venv
+source venv/bin/activate  # En Windows: venv\Scripts\activate
+
+docker-compose up -d
+
+
+
+Esto inicia:
+
+InfluxDB en http://localhost:8086
+Grafana en http://localhost:3000
+5. Configurar InfluxDB (primera vez)
+Accede a http://localhost:8086
+Credenciales iniciales:
+Usuario: admin
+Contraseña: MiPasswordSeguro123
+Genera un API Token y actualiza conector_influx.py con tu token
+6. Ejecutar el sistema
+
+
+cd backend
+python main.py
+
+monitoreo-de-red/
+├── backend/
+│   ├── main.py                 # Punto de entrada principal
+│   ├── simulador.py            # Generador de datos SNMP simulado
+│   ├── modelos_ia.py           # Motor de IA para anomalías
+│   ├── conector_influx.py      # Conexión a InfluxDB
+│   └── requirements.txt        # Dependencias de Python
+├── docker-compose.yml          # Configuración de InfluxDB y Grafana
+└── README.md                   # Este archivo
+```
